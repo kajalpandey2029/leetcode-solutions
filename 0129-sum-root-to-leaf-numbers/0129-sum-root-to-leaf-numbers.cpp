@@ -13,9 +13,9 @@
 class Solution {
 public:
     int sumNumbers(TreeNode* root) {
-        return funjohmechahiye(root, 0);
+        return dfs(root, 0);
     }
-    int funjohmechahiye(TreeNode* node, int cur) {//depthfirstsearch hai
+    int dfs(TreeNode* node, int cur) {//depthfirstsearch hai
         if (node == nullptr) {
             return 0;
         }
@@ -23,6 +23,6 @@ public:
         if (node->left == nullptr && node->right == nullptr) {
             return cur;
         }
-        return funjohmechahiye(node->left, cur) + funjohmechahiye(node->right, cur);
+        return dfs(node->left, cur) + dfs(node->right, cur);
     }
 };
