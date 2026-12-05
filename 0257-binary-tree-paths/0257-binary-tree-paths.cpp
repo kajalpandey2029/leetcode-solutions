@@ -11,16 +11,25 @@
  */
 class Solution {
 public:
-    void pathFind(TreeNode* node, vector<string>& ans, string temp){
-        temp += to_string(node->val);
-        if(node->left)pathFind(node->left, ans, temp + "->");
-        if(node->right)pathFind(node->right, ans, temp + "->");
-        if(!node->left && !node->right)ans.push_back(temp);
-
+    vector<string> reqAns;
+    vector<string> path;
+    void dfs(TreeNode* node){
+        if(node == NULL)return;
+        path.push_back(to_string(node->val));
+        if(!node->left && !node->right){
+            string s = "";
+            for(int i=0; i<path.size();i++){
+                if(i>0) s += "->";
+                s += path[i];
+            }
+            reqAns.push_back(s);
+        }
+        dfs(node->left);
+        dfs(node->right);
+        path.pop_back();
     }
     vector<string> binaryTreePaths(TreeNode* root) {
-        vector<string> ans;
-        if(root) pathFind(root, ans, "");
-        return ans;   
-    }
+        dfs(root);
+        return reqAns;
+    }   
 };
